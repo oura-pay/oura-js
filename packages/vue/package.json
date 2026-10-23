@@ -1,0 +1,21 @@
+{
+  "name": "@oura/vue",
+  "version": "0.1.0",
+  "description": "Oura hosted-checkout components for Vue 3",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vue": "^3.4.0"
+  }
+}

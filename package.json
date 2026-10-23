@@ -1,0 +1,16 @@
+{
+  "name": "oura-js",
+  "private": true,
+  "workspaces": [
+    "packages/sdk",
+    "packages/react",
+    "packages/vue",
+    "packages/angular",
+    "packages/nextjs"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

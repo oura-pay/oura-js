@@ -1,0 +1,22 @@
+{
+  "name": "@oura/angular",
+  "version": "0.1.0",
+  "description": "Oura hosted-checkout module for Angular",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=15"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@angular/core": "^17.0.0",
+    "rxjs": "^7.8.0",
+    "typescript": "^5.4.0",
+    "zone.js": "^0.14.0"
+  }
+}
