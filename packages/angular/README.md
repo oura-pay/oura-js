@@ -1,16 +1,16 @@
-# @oura/angular
+# @ourapayment/angular
 
 Hosted-checkout module for Angular. **No secret key in the browser** — create
-the payment server-side with `@oura/sdk`, pass `checkout_url` to the component.
+the payment server-side with `@ourapayment/node`, pass `checkout_url` to the component.
 
 ```bash
-npm install @oura/angular
+npm install @ourapayment/angular
 ```
 
 ## Standalone component
 
 ```ts
-import { OuraCheckoutButtonComponent } from '@oura/angular';
+import { OuraCheckoutButtonComponent } from '@ourapayment/angular';
 
 @Component({
   standalone: true,
@@ -25,7 +25,7 @@ export class PayComponent {
 ## NgModule
 
 ```ts
-import { OuraCheckoutModule } from '@oura/angular';
+import { OuraCheckoutModule } from '@ourapayment/angular';
 
 @NgModule({ imports: [OuraCheckoutModule] })
 export class AppModule {}
@@ -34,7 +34,7 @@ export class AppModule {}
 ## Service (custom UI)
 
 ```ts
-import { OuraCheckoutService } from '@oura/angular';
+import { OuraCheckoutService } from '@ourapayment/angular';
 
 constructor(private oura: OuraCheckoutService) {}
 

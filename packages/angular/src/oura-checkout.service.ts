@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { buildCheckoutUrl, type CheckoutTarget } from './checkout.js';
+import { buildCheckoutUrl, type CheckoutTarget } from './checkout';
 
 /** Injectable wrapper around the hosted-checkout redirect. */
 @Injectable({ providedIn: 'root' })

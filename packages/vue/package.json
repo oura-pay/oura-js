@@ -1,11 +1,15 @@
 {
-  "name": "@oura/vue",
+  "name": "@ourapayment/vue",
   "version": "0.1.0",
-  "description": "Oura hosted-checkout components for Vue 3",
+  "description": "Vue 3 button and composable that send the customer to the OuraPayment checkout.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit"
@@ -17,5 +21,27 @@
   "devDependencies": {
     "typescript": "^5.4.0",
     "vue": "^3.4.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oura-pay/oura-js.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://docs.ourapayment.com/sdks/vue/",
+  "bugs": {
+    "url": "https://github.com/oura-pay/oura-js/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "ourapayment",
+    "payments",
+    "nepal",
+    "esewa",
+    "khalti",
+    "fonepay",
+    "vue"
+  ]
 }

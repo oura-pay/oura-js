@@ -1,4 +1,4 @@
-export { OuraCheckoutModule } from './oura-checkout.module.js';
-export { OuraCheckoutButtonComponent } from './oura-checkout-button.component.js';
-export { OuraCheckoutService } from './oura-checkout.service.js';
-export { buildCheckoutUrl, type CheckoutTarget } from './checkout.js';
+export { OuraCheckoutModule } from './oura-checkout.module';
+export { OuraCheckoutButtonComponent } from './oura-checkout-button.component';
+export { OuraCheckoutService } from './oura-checkout.service';
+export { buildCheckoutUrl, type CheckoutTarget } from './checkout';
