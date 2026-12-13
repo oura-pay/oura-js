@@ -2,7 +2,7 @@ import { webhooks, type WebhookEvent } from '@ourapayment/node';
 
 // Re-export the server SDK so Next.js route handlers / server actions can create
 // payments without a second import.
-export { Oura, OuraError, webhooks } from '@ourapayment/node';
+export { Oura, OuraError, webhooks, verifyReturn } from '@ourapayment/node';
 export type { Payment, CreatePaymentParams, WebhookEvent } from '@ourapayment/node';
 
 const SIGNATURE_HEADER = 'x-oura-signature';

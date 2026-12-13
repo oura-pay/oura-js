@@ -47,4 +47,18 @@ The handler reads the **raw** request body (so the signature stays valid),
 verifies it in constant time with replay protection, and returns `400` on any
 bad signature — your `onEvent` only runs for trusted events.
 
+## Return page
+
+```ts
+// app/oura/return/page.tsx
+import { verifyReturn } from '@ourapayment/nextjs';
+
+export default async function ReturnPage({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  const params = new URLSearchParams(await searchParams);
+  if (!verifyReturn(params, process.env.OURA_WEBHOOK_SECRET!)) return <p>Invalid return link.</p>;
+  // params.get('status') is now trustworthy for display. The webhook still marks the order paid.
+  return <p>Payment {params.get('status')}</p>;
+}
+```
+
 For the client redirect button, use [`@ourapayment/react`](../react).
