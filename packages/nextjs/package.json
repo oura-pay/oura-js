@@ -1,17 +1,21 @@
 {
-  "name": "@oura/nextjs",
+  "name": "@ourapayment/nextjs",
   "version": "0.1.0",
-  "description": "Oura server-side helpers and webhook route handlers for Next.js",
+  "description": "Next.js helpers for OuraPayment: the Node SDK plus a verified webhook route handler.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@oura/sdk": "^0.1.0"
+    "@ourapayment/node": "^0.1.0"
   },
   "peerDependencies": {
     "next": ">=13"
@@ -20,5 +24,27 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "typescript": "^5.4.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oura-pay/oura-js.git",
+    "directory": "packages/nextjs"
+  },
+  "homepage": "https://docs.ourapayment.com/sdks/nextjs/",
+  "bugs": {
+    "url": "https://github.com/oura-pay/oura-js/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "ourapayment",
+    "payments",
+    "nepal",
+    "esewa",
+    "khalti",
+    "fonepay",
+    "nextjs"
+  ]
 }

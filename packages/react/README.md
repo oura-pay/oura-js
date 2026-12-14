@@ -1,15 +1,15 @@
-# @oura/react
+# @ourapayment/react
 
 Hosted-checkout components for React. **No secret key ever touches the browser** —
-create the payment on your server with `@oura/sdk`, pass the resulting
+create the payment on your server with `@ourapayment/node`, pass the resulting
 `checkout_url` to the component, and it redirects the customer to Oura.
 
 ```bash
-npm install @oura/react
+npm install @ourapayment/react
 ```
 
 ```tsx
-import { OuraCheckoutButton } from '@oura/react';
+import { OuraCheckoutButton } from '@ourapayment/react';
 
 // `checkoutUrl` comes from your server: payment.checkout_url
 function Pay({ checkoutUrl }: { checkoutUrl: string }) {
@@ -25,7 +25,7 @@ Or build the URL yourself from a `paymentId` + `clientSecret`:
 
 ```tsx
 <OuraCheckoutButton
-  baseUrl="https://checkout.oura.com"
+  baseUrl="https://checkout.ourapayment.com"
   paymentId={paymentId}
   clientSecret={clientSecret}
 />

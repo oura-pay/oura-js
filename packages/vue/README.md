@@ -1,15 +1,15 @@
-# @oura/vue
+# @ourapayment/vue
 
 Hosted-checkout components for Vue 3. **No secret key in the browser** — create
-the payment server-side with `@oura/sdk`, pass `checkout_url` to the component.
+the payment server-side with `@ourapayment/node`, pass `checkout_url` to the component.
 
 ```bash
-npm install @oura/vue
+npm install @ourapayment/vue
 ```
 
 ```vue
 <script setup lang="ts">
-import { OuraCheckoutButton } from '@oura/vue';
+import { OuraCheckoutButton } from '@ourapayment/vue';
 defineProps<{ checkoutUrl: string }>();
 </script>
 
@@ -24,7 +24,7 @@ Or from a `paymentId` + `clientSecret`:
 
 ```vue
 <OuraCheckoutButton
-  base-url="https://checkout.oura.com"
+  base-url="https://checkout.ourapayment.com"
   :payment-id="paymentId"
   :client-secret="clientSecret"
 />
@@ -33,7 +33,7 @@ Or from a `paymentId` + `clientSecret`:
 Custom UI with the composable:
 
 ```ts
-import { useOuraCheckout } from '@oura/vue';
+import { useOuraCheckout } from '@ourapayment/vue';
 const goToCheckout = useOuraCheckout({ checkoutUrl });
 ```
 

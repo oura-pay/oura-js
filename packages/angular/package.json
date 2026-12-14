@@ -1,22 +1,48 @@
 {
-  "name": "@oura/angular",
+  "name": "@ourapayment/angular",
   "version": "0.1.0",
-  "description": "Oura hosted-checkout module for Angular",
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md"],
+  "description": "Angular button and service that send the customer to the OuraPayment checkout.",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "build": "ng-packagr -p ng-package.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "peerDependencies": {
-    "@angular/core": ">=15"
+    "@angular/core": ">=17.0.0"
   },
   "license": "MIT",
   "devDependencies": {
-    "@angular/core": "^17.0.0",
-    "rxjs": "^7.8.0",
-    "typescript": "^5.4.0",
-    "zone.js": "^0.14.0"
+    "@angular/common": "~17.3.0",
+    "@angular/compiler": "~17.3.0",
+    "@angular/compiler-cli": "~17.3.0",
+    "@angular/core": "~17.3.0",
+    "ng-packagr": "~17.3.0",
+    "rxjs": "~7.8.0",
+    "typescript": "~5.4.5",
+    "zone.js": "~0.14.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oura-pay/oura-js.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://docs.ourapayment.com/sdks/angular/",
+  "bugs": {
+    "url": "https://github.com/oura-pay/oura-js/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "ourapayment",
+    "payments",
+    "nepal",
+    "esewa",
+    "khalti",
+    "fonepay",
+    "angular"
+  ],
+  "dependencies": {
+    "tslib": "^2.6.0"
   }
 }

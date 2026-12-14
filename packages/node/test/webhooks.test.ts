@@ -51,3 +51,13 @@ test('constructEvent returns parsed event on success', () => {
 test('constructEvent throws on bad signature', () => {
   assert.throws(() => constructEvent('{}', 't=1,v1=deadbeef', SECRET), /signature/i);
 });
+
+test('accepts any matching v1 while a secret is being rotated', () => {
+  const payload = JSON.stringify({ id: 'evt_2', type: 'payment.succeeded' });
+  const ts = Math.floor(Date.now() / 1000);
+  const good = sign(payload, ts).split('v1=')[1];
+  const other = sign(payload, ts, 'whsec_other').split('v1=')[1];
+  assert.equal(verify(payload, `t=${ts},v1=${other},v1=${good}`, SECRET), true);
+  assert.equal(verify(payload, `t=${ts},v1=${good},v1=${other}`, SECRET), true);
+  assert.equal(verify(payload, `t=${ts},v1=${other}`, SECRET), false);
+});

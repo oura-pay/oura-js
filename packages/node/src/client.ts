@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { OuraError } from './errors.js';
 
 export interface OuraOptions {
-  /** API base URL. Defaults to https://api.oura.com */
+  /** API base URL. Defaults to https://api.ourapayment.com */
   baseUrl?: string;
   /** Per-request timeout in milliseconds. Defaults to 30000. */
   timeout?: number;
@@ -10,14 +10,15 @@ export interface OuraOptions {
   maxRetries?: number;
 }
 
-const DEFAULT_BASE_URL = 'https://api.oura.com';
+const DEFAULT_BASE_URL = 'https://api.ourapayment.com';
+const VERSION = '0.1.0';
 
 export interface RequestOptions {
   method: 'GET' | 'POST';
   path: string;
   query?: Record<string, string | number | undefined>;
   body?: unknown;
-  /** Idempotency-Key header value (POST /payments). */
+  /** Idempotency-Key header value (create payment, create refund). */
   idempotencyKey?: string;
 }
 
@@ -30,7 +31,7 @@ export class OuraHttpClient {
 
   constructor(apiKey: string, options: OuraOptions = {}) {
     if (!apiKey || typeof apiKey !== 'string') {
-      throw new OuraError('VALIDATION_ERROR', 'An Oura API key is required', 0);
+      throw new OuraError('VALIDATION_ERROR', 'An API key (sk_test_… or sk_live_…) is required', 0);
     }
     this.apiKey = apiKey;
     this.baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, '');
@@ -54,11 +55,13 @@ export class OuraHttpClient {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${this.apiKey}`,
       Accept: 'application/json',
-      'User-Agent': 'oura-node/0.1.0',
+      'User-Agent': `ourapayment-node/${VERSION}`,
     };
     if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
     if (opts.idempotencyKey) headers['Idempotency-Key'] = opts.idempotencyKey;
 
+    // Retrying is safe only when the server can tell a retry from a new request.
+    const retryable = opts.method === 'GET' || Boolean(opts.idempotencyKey);
     let lastErr: OuraError | undefined;
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       const controller = new AbortController();
@@ -78,7 +81,7 @@ export class OuraHttpClient {
 
         const err = toOuraError(res.status, parsed, res.headers.get('x-request-id') ?? undefined);
         // Retry only safe, transient server-side conditions.
-        if ((res.status === 429 || res.status >= 500) && attempt < this.maxRetries) {
+        if (retryable && (res.status === 429 || res.status >= 500) && attempt < this.maxRetries) {
           lastErr = err;
           await sleep(backoffMs(attempt));
           continue;
@@ -87,7 +90,7 @@ export class OuraHttpClient {
       } catch (e) {
         if (e instanceof OuraError) throw e;
         lastErr = new OuraError('CONNECTION_ERROR', (e as Error).message ?? 'Network error', 0);
-        if (attempt < this.maxRetries) {
+        if (retryable && attempt < this.maxRetries) {
           await sleep(backoffMs(attempt));
           continue;
         }

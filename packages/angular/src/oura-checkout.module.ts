@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { OuraCheckoutButtonComponent } from './oura-checkout-button.component.js';
+import { OuraCheckoutButtonComponent } from './oura-checkout-button.component';
 
 /**
  * Convenience module for NgModule-based apps. Standalone-component apps can

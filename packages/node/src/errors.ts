@@ -7,8 +7,10 @@ export type OuraErrorCode =
   | 'IDEMPOTENCY_CONFLICT'
   | 'RATE_LIMITED'
   | 'PROVIDER_ERROR'
+  | 'INVALID_KEY'
   | 'INTERNAL'
-  | 'CONNECTION_ERROR';
+  | 'CONNECTION_ERROR'
+  | 'INVALID_SIGNATURE';
 
 /** Raised for every non-2xx API response and transport failure. */
 export class OuraError extends Error {

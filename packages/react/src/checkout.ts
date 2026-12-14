@@ -5,7 +5,7 @@
 export interface CheckoutTarget {
   /** Ready-to-use checkout_url returned by payments.create on your server. */
   checkoutUrl?: string;
-  /** Hosted checkout origin, e.g. https://checkout.oura.com. Used with paymentId. */
+  /** Hosted checkout origin, e.g. https://checkout.ourapayment.com. Used with paymentId. */
   baseUrl?: string;
   paymentId?: string;
   /** Opaque per-payment secret. Never a sk_ key. */

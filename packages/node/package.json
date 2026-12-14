@@ -1,0 +1,55 @@
+{
+  "name": "@ourapayment/node",
+  "version": "0.1.0",
+  "description": "Node.js and TypeScript SDK for OuraPayment: take eSewa, Khalti and Fonepay payments in Nepal.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --import tsx ./test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ourapayment",
+    "payments",
+    "nepal",
+    "esewa",
+    "khalti",
+    "fonepay",
+    "payment-gateway"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "homepage": "https://docs.ourapayment.com/sdks/node/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oura-pay/oura-js.git",
+    "directory": "packages/node"
+  },
+  "bugs": {
+    "url": "https://github.com/oura-pay/oura-js/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
